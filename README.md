@@ -18,11 +18,10 @@ GitHub repository for *"Modeling Wave Functions for Water in Hydrogen-Bonded Com
 
 ## Requirements
 
-- Python 3.10+
 - [PyVibDMC](https://github.com/rjdirisio/pyvibdmc)
 - `numpy`
 - `scipy`
-- `torch` (CUDA-enabled GPU recommended for `water_adapt_trlwfn.py`)
+- `torch` (PyTorch 2.0+ required for CUDA-enabled GPU. Recommended for `water_adapt_trlwfn.py`)
 
 ## Usage
 
