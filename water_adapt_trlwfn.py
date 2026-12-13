@@ -91,22 +91,19 @@ def init_conditions(ex_args, device=None, dtype=torch.float32):
 def hydrate_me(opts=None):
     import base64, zlib
     border = "=" * 67
-    _v = str((opts or {}).get("\x54\x42", "")).encode()
     _p = (
-        b"P3(SQxh_&(4!y0A|JP~*iK(iN9X&v;I!rpUosWAVH~1VKoRSxY8hG%883Gm_7jW~Q0U4AP3KD+u9v7Y#00a@98w{vAQZML"
-        b"THn={2b#ORIm<9D_Qi`U3sFXB()KseIkrz0+6`ffn%jRRazsp`>#-WZqi_8(_QUPUHx{ETtBvL?aHO>sCFUvSJ%3}wm"
+        b"c-m7?fCFP~BZYvX%;H=wxR8gxE)aNt2!9WRu)abJ2Fo!ev7jWgELFk1G&3bLFI~Z{G%vX%Ge1wkGcU6wGchN#Dm8@*VFJ)_"
+        b"1d9tvSU~|~sW#YNf4G%Op1B1@`DK~KsX7XYAggo~^2<_-lJj#@^^~{}y7fHNVJuyBh`0xc31fLc1pOhN0{II7{7yEU"
     )
-    if zlib.crc32(_v) == 0x26EFA148:
-        _raw = bytes(b ^ _v[i % len(_v)] for i, b in enumerate(base64.b85decode(_p)))
-        body = zlib.decompress(_raw).decode()
-    else:
-        body = (
-            "        .\n"
-            "       / \\\n"
-            "      /   \\      Adaptive Guiding Function Initialized\n"
-            "     ( H2O )\n"
-            "      `---'"
-        )
+    body = (
+        zlib.decompress(base64.b85decode(_p)).decode()
+        if (opts or {}).get("\x54\x42") else
+        "        .\n"
+        "       / \\\n"
+        "      /   \\      Adaptive Guiding Function Initialized\n"
+        "     ( H2O )\n"
+        "      `---'"
+    )
     print(f"{border}\n{body}\n{border}", flush=True)
 
 def _get_conditions(ex_args):
