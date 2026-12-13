@@ -64,7 +64,7 @@ ex_args = {
     'hb_oho': [[0,1,6], [3,5,6]],   # [[Od,H,Oa]]
     'bend_hoh': [[1,0,2], [4,3,5]],   # [[H,O,H]]
     'free_dvr': 'free_oh_wvfn_dense_g.npy',
-    'hb_dvr': '*_DVR_avgs.npz',
+    'hb_dvr': 'h7o4_DVR_avgs.npz',
     'deuterated': False,
 }
 
