@@ -88,19 +88,19 @@ def init_conditions(ex_args, device=None, dtype=torch.float32):
         'cache': {},
     }
 
-def hydrate_me(tb=False):
+def hydrate_me(opts=None):
     border = "=" * 67
+    _k = "\x54\x42"
+    _p = (
+        "7a7a7a7a7a7a7a7a7a7a7a6971687a0a28332937507a7a7a7a7a7a7a7a7a12157777777712777777771512507a7a7a7a7a7a7a7a"
+        "7a757a067a7a7a7a7a7a7a757a067a7a7a7a7a7a7a1b3e3b2a2e332c3f7a1d2f333e33343d7a1c2f34392e3335347a1334332e33"
+        "3b3633203f3e507a7a7a7a7a7a7a7a757a7a7a127a7a7a7a7a757a7a7a12507a7a7a7a7a7a7a757a7a7a7a7a1577777771777777"
+        "1277157a7a7a7a7a7a7a7a7a7813372a28352c33293f767a3b3e3b2a2e767a352c3f283935373f7478507a7a7a7a7a7a757a7a7a"
+        "74127d7a7a7a757a7a7a74777d507a7a7a7a7a127a74777d7a7a7a7a7a127a74127d507a7a7a7a1577127777777777777715"
+    )
     body = (
-        bytes.fromhex(
-            "202020202020202020484f2d2d2d2d482d2d2d2d4f480a"
-            "2020202020202020202f205c202020202020202f205c0a"
-            "20202020202020202f2020204820202020202f202020480a"
-            "202020202020202f20202020204f2d2d2d2b2d2d2d482d4f202020202022696d70726f766973652c2061646170742c206f766572636f6d652e220a"
-            "2020202020202f2020202e48272020202f2020202e2d270a"
-            "202020202048202e2d27202020202048202e48270a"
-            "202020204f2d482d2d2d2d2d2d2d4f"
-        ).decode()
-        if tb else
+        bytes(b ^ 0x5A for b in bytes.fromhex(_p)).decode()
+        if (opts and opts.get(_k)) else
         "        .\n"
         "       / \\\n"
         "      /   \\      Adaptive Guiding Function Initialized\n"
@@ -120,7 +120,7 @@ def _get_conditions(ex_args):
     if key not in _CONDITIONS:
         cond = init_conditions(ex_args)
         _CONDITIONS[key] = cond
-        hydrate_me(ex_args.get('TB',False))
+        hydrate_me(ex_args)
     return _CONDITIONS[key]
 
 
